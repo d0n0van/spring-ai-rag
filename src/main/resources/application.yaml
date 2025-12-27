@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: spring-ai-rag
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/rag-demo
+      database: rag-demo
+  ai:
+    rag:
+      embedding:
+        model-name: nomic-embed-text
+      chunking:
+        similarity-threshold: 0.75
+        min-chunk-size: 2
+        max-chunk-size: 10
+        structure-aware: true
+        structure-priority: STRUCTURE_FIRST
+        respect-headings: true
+        respect-tables: true
+        respect-paragraphs: true
+      reflection:
+        grading:
+          enabled: true
+          min-score: 0.6
+        retrieval-decision:
+          enabled: true
+        self-correction:
+          enabled: true
+          max-retries: 2
+          error-threshold: 0.7
+      query:
+        understanding:
+          enabled: true
+        rewriting:
+          enabled: true
+      search:
+        hybrid:
+          enabled: true
+          semantic-weight: 0.7
+          keyword-weight: 0.3
+      reranking:
+        enabled: true
+        depth: 20
+        method: CROSS_ENCODER
+      multi-hop:
+        enabled: true
+        max-hops: 3
+      citation:
+        enabled: true
+      confidence:
+        enabled: true
+      cache:
+        enabled: true
+        embedding-cache-size: 1000
+      feedback:
+        enabled: true

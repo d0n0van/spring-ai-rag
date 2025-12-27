@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(content=~{::content})}">
+<body>
+    <div th:fragment="content">
+        <h1>Query Documents</h1>
+        
+        <div class="query-form">
+            <form th:action="@{/query}" th:object="${queryRequest}" method="post">
+                <div class="form-group">
+                    <label for="query">Enter your question</label>
+                    <textarea 
+                        id="query" 
+                        th:field="*{query}" 
+                        rows="4" 
+                        placeholder="Ask a question about your uploaded documents..."
+                        class="form-control"
+                        required></textarea>
+                    <div th:if="${#fields.hasErrors('query')}" class="error-message">
+                        <span th:errors="*{query}"></span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Submit Query</button>
+            </form>
+        </div>
+        
+        <div class="info-box">
+            <h3>Query Features:</h3>
+            <ul>
+                <li>Semantic search across document chunks</li>
+                <li>Hybrid search (semantic + keyword)</li>
+                <li>Document grading and filtering</li>
+                <li>Self-correction and validation</li>
+                <li>Citation tracking</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(content=~{::content})}">
+<body>
+    <div th:fragment="content">
+        <h1>Query Results</h1>
+        
+        <div th:if="${queryResponse}" class="results-container">
+            <div class="query-section">
+                <h2>Your Query</h2>
+                <p class="query-text" th:text="${queryResponse.query}"></p>
+            </div>
+            
+            <div class="response-section">
+                <h2>AI Response</h2>
+                <div class="response-content" th:text="${queryResponse.response}"></div>
+            </div>
+            
+            <div th:if="${queryResponse.retrievalDecision}" class="metadata-section">
+                <h3>Retrieval Strategy</h3>
+                <p><strong>Strategy:</strong> <span th:text="${queryResponse.retrievalDecision.strategy}"></span></p>
+                <p><strong>Confidence:</strong> <span th:text="${#numbers.formatDecimal(queryResponse.retrievalDecision.confidence, 1, 2)}"></span></p>
+                <p th:if="${queryResponse.retrievalDecision.reasoning}">
+                    <strong>Reasoning:</strong> <span th:text="${queryResponse.retrievalDecision.reasoning}"></span>
+                </p>
+            </div>
+            
+            <div th:if="${queryResponse.correctionResult}" class="metadata-section">
+                <h3>Quality Check</h3>
+                <p><strong>Needs Correction:</strong> <span th:text="${queryResponse.correctionResult.needsCorrection}"></span></p>
+                <p th:if="${queryResponse.correctionResult.errorType}">
+                    <strong>Error Type:</strong> <span th:text="${queryResponse.correctionResult.errorType}"></span>
+                </p>
+                <p th:if="${queryResponse.correctionResult.analysis}">
+                    <strong>Analysis:</strong> <span th:text="${queryResponse.correctionResult.analysis}"></span>
+                </p>
+            </div>
+            
+            <div class="metadata-section">
+                <p><strong>Attempts:</strong> <span th:text="${queryResponse.attempts}"></span></p>
+            </div>
+            
+            <div th:if="${queryResponse.sources != null && !queryResponse.sources.isEmpty()}" class="sources-section">
+                <h2>Sources</h2>
+                <div class="sources-list">
+                    <div th:each="source, iterStat : ${queryResponse.sources}" class="source-card">
+                        <div class="source-header">
+                            <span class="source-number" th:text="${iterStat.count}"></span>
+                            <span class="source-name" th:text="${source.source}"></span>
+                            <span class="source-position">Position: <span th:text="${source.position}"></span></span>
+                        </div>
+                        <div class="source-content" th:text="${source.content}"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <a th:href="@{/query}" class="btn btn-primary">New Query</a>
+                <a th:href="@{/}" class="btn btn-secondary">Home</a>
+            </div>
+        </div>
+        
+        <div th:unless="${queryResponse}" class="alert alert-warning">
+            <p>No query results available. Please submit a query first.</p>
+            <a th:href="@{/query}" class="btn btn-primary">Go to Query</a>
+        </div>
+    </div>
+</body>
+</html>
+

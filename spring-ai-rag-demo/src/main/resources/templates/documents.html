@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(content=~{::content})}">
+<body>
+    <div th:fragment="content">
+        <div class="page-header">
+            <h1>Uploaded Documents</h1>
+            <p>View all documents that have been uploaded and indexed in the RAG system</p>
+        </div>
+        
+        <div th:if="${documents != null and !documents.isEmpty()}" class="documents-list">
+            <table class="documents-table">
+                <thead>
+                    <tr>
+                        <th>Filename</th>
+                        <th>Type</th>
+                        <th>Uploaded At</th>
+                        <th>Chunks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="doc : ${documents}">
+                        <td th:text="${doc.filename}">document.pdf</td>
+                        <td th:text="${doc.documentType != null ? doc.documentType : 'Unknown'}">PDF</td>
+                        <td th:text="${doc.uploadedAt != null ? #temporals.format(doc.uploadedAt, 'yyyy-MM-dd HH:mm:ss') : 'Unknown'}">2024-01-01 12:00:00</td>
+                        <td th:text="${doc.chunkCount}">0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div th:if="${documents == null or documents.isEmpty()}" class="empty-state">
+            <p>No documents have been uploaded yet.</p>
+            <a th:href="@{/upload}" class="btn btn-primary">Upload Your First Document</a>
+        </div>
+        
+        <div class="actions">
+            <a th:href="@{/upload}" class="btn btn-secondary">Upload New Document</a>
+            <a th:href="@{/}" class="btn btn-secondary">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
+

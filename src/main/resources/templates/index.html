@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(content=~{::content})}">
+<body>
+    <div th:fragment="content">
+        <div class="hero">
+            <h1>Spring AI RAG Demo</h1>
+            <p class="lead">Upload documents and query them using Retrieval-Augmented Generation</p>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <h2>📄 Upload Documents</h2>
+                <p>Upload PDF, Markdown, or Text documents to be processed and indexed</p>
+                <a th:href="@{/upload}" class="btn btn-primary">Upload Document</a>
+            </div>
+            
+            <div class="feature-card">
+                <h2>🔍 Query Documents</h2>
+                <p>Ask questions about your uploaded documents using AI-powered search</p>
+                <a th:href="@{/query}" class="btn btn-primary">Start Querying</a>
+            </div>
+            
+            <div class="feature-card">
+                <h2>🧠 Advanced RAG</h2>
+                <p>Features semantic chunking, hybrid search, reranking, and self-correction</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout (content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title != null ? title + ' - RAG Demo' : 'RAG Demo'}">RAG Demo</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Spring AI RAG Demo</h1>
+            <ul class="nav-links">
+                <li><a th:href="@{/}">Home</a></li>
+                <li><a th:href="@{/upload}">Upload</a></li>
+                <li><a th:href="@{/documents}">Documents</a></li>
+                <li><a th:href="@{/query}">Query</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        
+        <div th:replace="${content}">
+            <!-- Content will be inserted here -->
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Spring AI RAG Demo - Powered by Embedded MongoDB</p>
+        </div>
+    </footer>
+</body>
+</html>
+
